@@ -1,3 +1,7 @@
+# 2.3.1
+* Fix: `addBinary()` and `addFile()` no longer send a `message/*` attachment, such as an `.eml` file, as base64 without a `Content-Transfer-Encoding` header, which every receiver decoded as base64 text. The message goes as is, labelled `7bit` or `8bit` ([RFC 2046 section 5.2.1](https://www.rfc-editor.org/rfc/rfc2046#section-5.2.1)), with CRLF line breaks; content that cannot be sent that way (invalid UTF-8, NUL, bare CR, lines over 998 octets) goes as an `application/octet-stream` base64 file under its own name.
+* Fix: `decodeContentBinary()` returns an attached `message/*` whole: line breaks are kept, the CRLF that belongs to the next delimiter is dropped, and the unlabelled base64 that older versions sent is decoded.
+
 # 2.3.0
 * Feat: Support the IMAP `NAMESPACE` extension ([RFC 2342](https://datatracker.ietf.org/doc/html/rfc2342)): `ImapClient.namespace()` returns the personal, other users' and shared namespaces with their prefixes, hierarchy delimiters and response extensions; `ImapServerInfo.supportsNamespace` tells whether the server advertises it.
 * Security: `MailClient` refuses to authenticate over an unencrypted connection unless `SocketType.plainNoStartTls` is chosen explicitly; a missing STARTTLS capability no longer causes a silent clear-text fallback, and capabilities announced before STARTTLS are discarded.
