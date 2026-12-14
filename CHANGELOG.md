@@ -1,3 +1,7 @@
+# 2.3.2
+* Fix: `decodeContentBinary()` returns a text attachment sent as `7bit`, `8bit`, `binary` or without a `Content-Transfer-Encoding` header byte for byte: line breaks are kept and non-ASCII characters are encoded as UTF-8 instead of one byte per UTF-16 code unit. `MailCodec.decode8BitTextData()` and `MailCodec.decodeBinaryTextData()` change accordingly.
+* Fix: such a part no longer ends with the CRLF that belongs to the next multipart delimiter, whether the message was parsed from text or from bytes; a part outside a multipart, `message/*` included, keeps its last line break.
+
 # 2.3.1
 * Fix: `addBinary()` and `addFile()` no longer send a `message/*` attachment, such as an `.eml` file, as base64 without a `Content-Transfer-Encoding` header, which every receiver decoded as base64 text. The message goes as is, labelled `7bit` or `8bit` ([RFC 2046 section 5.2.1](https://www.rfc-editor.org/rfc/rfc2046#section-5.2.1)), with CRLF line breaks; content that cannot be sent that way (invalid UTF-8, NUL, bare CR, lines over 998 octets) goes as an `application/octet-stream` base64 file under its own name.
 * Fix: `decodeContentBinary()` returns an attached `message/*` whole: line breaks are kept, the CRLF that belongs to the next delimiter is dropped, and the unlabelled base64 that older versions sent is decoded.
