@@ -1,3 +1,6 @@
+# 2.3.3
+* Fix: `decodeContentBinary()` no longer returns a `quoted-printable` part of a multipart with an extra CRLF at the end: that line break belongs to the next delimiter ([RFC 2046 section 5.1.1](https://www.rfc-editor.org/rfc/rfc2046#section-5.1.1)).
+
 # 2.3.2
 * Fix: `decodeContentBinary()` returns a text attachment sent as `7bit`, `8bit`, `binary` or without a `Content-Transfer-Encoding` header byte for byte: line breaks are kept and non-ASCII characters are encoded as UTF-8 instead of one byte per UTF-16 code unit. `MailCodec.decode8BitTextData()` and `MailCodec.decodeBinaryTextData()` change accordingly.
 * Fix: such a part no longer ends with the CRLF that belongs to the next multipart delimiter, whether the message was parsed from text or from bytes; a part outside a multipart, `message/*` included, keeps its last line break.
